@@ -47,7 +47,9 @@ label {
   font-size: 14px;
 }
 
-input[type="text"] {
+input[type="text"],
+input[type="email"] {
+  width: 100%;
   flex: 1;
   padding: 12px;
   border: 2px solid #e0e0e0;
@@ -56,7 +58,8 @@ input[type="text"] {
   transition: border-color 0.3s;
 }
 
-input[type="text"]:focus {
+input[type="text"]:focus,
+input[type="email"]:focus {
   outline: none;
   border-color: #667eea;
 }
@@ -119,4 +122,51 @@ button:disabled {
 
 .note strong {
   color: #333;
+}
+
+.editor {
+  margin-top: 30px;
+  padding-top: 24px;
+  border-top: 1px solid #e0e0e0;
+}
+
+.editor h2 {
+  color: #333;
+  font-size: 20px;
+  margin-bottom: 20px;
+}
+
+.current-target {
+  margin: 20px 0 12px;
+  color: #333;
+  overflow-wrap: anywhere;
+}
+
+.target-toggles {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.target-toggles button {
+  background: #f8f9fa;
+  color: #555;
+  border: 2px solid #e0e0e0;
+}
+
+.target-toggles button[aria-pressed="true"] {
+  background: #667eea;
+  border-color: #667eea;
+  color: white;
+}
+
+button:focus-visible {
+  outline: 3px solid #333;
+  outline-offset: 3px;
+}
+
+@media (max-width: 480px) {
+  .container {
+    padding: 24px;
+  }
 }

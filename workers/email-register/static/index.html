@@ -43,9 +43,35 @@
     
     <div id="message" class="message"></div>
     
+    <section class="editor" aria-labelledby="editHeading">
+      <h2 id="editHeading">Edit an existing alias</h2>
+      <form id="lookupForm">
+        <div class="form-group">
+          <label for="editPrefix">Email prefix or @jeffpowell.dev address</label>
+          <input type="text" id="editPrefix" placeholder="myalias@jeffpowell.dev" required autocomplete="off">
+        </div>
+        <button type="submit" id="loadBtn">Load Alias</button>
+      </form>
+
+      <form id="editForm" hidden>
+        <p id="currentTarget" class="current-target"></p>
+        <div class="target-toggles" role="group" aria-label="Set routing target">
+          <button type="button" id="defaultBtn" aria-pressed="false">DEFAULT</button>
+          <button type="button" id="dropBtn" aria-pressed="false">DROP</button>
+        </div>
+        <div class="form-group">
+          <label for="customTarget">Custom email address</label>
+          <input type="email" id="customTarget" placeholder="destination@example.com" required>
+        </div>
+        <button type="submit" id="saveBtn">Save Custom Address</button>
+      </form>
+      <div id="editMessage" class="message" role="status" aria-live="polite"></div>
+    </section>
+
     <div class="note">
-      <strong>Note:</strong> If the alias already exists, you'll receive an error. 
-      The DEFAULT target routes to your primary email address based on health status.
+      <strong>Note:</strong> Register new aliases above, or load an existing alias to change its target.
+      DEFAULT routes to your primary/backup email based on health status. DROP rejects incoming mail.
+      Clicking DEFAULT or DROP saves immediately; custom addresses require Save.
     </div>
   </div>
 

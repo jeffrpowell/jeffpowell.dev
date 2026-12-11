@@ -6,7 +6,8 @@
   "license": "MIT",
   "packageManager": "pnpm@12.18.0",
   "scripts": {
-    "dev": "wrangler dev"
+    "dev": "wrangler dev",
+    "test": "node --test test/*.test.mjs"
   },
   "devDependencies": {
     "wrangler": "^4.158.0"

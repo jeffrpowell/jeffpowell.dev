@@ -16,7 +16,7 @@ Run from inside a worker directory (`cd workers/<name>`):
 - `pnpm dev` — local dev server. For `jeffpowell-dev` this is `pnpm build && wrangler dev`; for the others it is bare `wrangler dev`
 - `pnpm wrangler deploy` / `tail` / `whoami` — Wrangler is invoked per-worker, not globally
 
-There is no test runner or linter configured in this repo.
+`email-register` has Node built-in tests: `pnpm --filter @jeffpowell/email-register test`. See [its README](workers/email-register/README.md) for alias registration/editing APIs and test details. There is no repo-wide test runner or linter configured.
 
 ### `jeffpowell-dev` build (the only worker with a build step)
 - `pnpm build` — webpack dev build → `dist/`
